@@ -1,3 +1,4 @@
+// function to fetch weather data from the API
 async function weatherService (cityName, latitude, longitude){
   try{
     const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`)
@@ -18,6 +19,7 @@ async function weatherService (cityName, latitude, longitude){
 }
 
 
+// function to convert temperature to label
 function temperatureToLabel(temperature) {
   if (temperature > 30) {
     return "hot"

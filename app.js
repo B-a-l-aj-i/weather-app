@@ -15,10 +15,11 @@ console.log(weatherData)
 
 const tableBody = document.getElementById("weather-table")
 
-
+// sorting based on temperature
 const sortedWeatherData = weatherData.sort((a, b) => b.temperature - a.temperature)
 
 
+// displaying the weather data in the table
 sortedWeatherData.forEach((data) => {
     if (!data) return
     const row = document.createElement("tr")
@@ -36,6 +37,7 @@ sortedWeatherData.forEach((data) => {
 const refetchButton = document.getElementById("refetch")
 
 
+// event listener to refetch weather data, since this app has just weather data so we are reloading the page to get the latest data
 refetchButton.addEventListener("click", () => {
     console.log("Refetching weather data...");
     window.location.reload()
